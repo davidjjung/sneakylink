@@ -7,11 +7,15 @@ public class SLConfig {
     public static class Common {
         public final ForgeConfigSpec.ConfigValue<Double> collectionRadius;
         public final ForgeConfigSpec.ConfigValue<Double> collectionDepth;
+        public final ForgeConfigSpec.ConfigValue<Double> collectionHeight;
+        public final ForgeConfigSpec.ConfigValue<Boolean> instantPickup;
 
         Common (ForgeConfigSpec.Builder builder) {
             builder.push("changes");
-            collectionRadius = builder.comment("Horizontal radius within which the player picks up item entities").define("Collection radius", 3.0D);
-            collectionDepth = builder.comment("Amount of blocks below the player where sneaking picks up item entities").define("Collection depth", 2.0D);
+            collectionRadius = builder.comment("Horizontal radius within which the player picks up item entities").defineInRange("Collection radius", 3.0D, 0.0D, 8.0D);
+            collectionDepth = builder.comment("Amount of blocks below the player where sneaking picks up item entities").defineInRange("Collection depth", 2.0D, 0.0D, 8.0D);
+            collectionHeight = builder.comment("Amount of blocks above the player where sneaking picks up item entities").defineInRange("Collection height", 0.0D, 0.0D, 8.0D);
+            instantPickup = builder.comment("Pick up item entities regardless of their cooldown after being dropped from a player's inventory").define("Ignore pickup delay", false);
             builder.pop();
         }
     }
