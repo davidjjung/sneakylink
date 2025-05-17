@@ -1,16 +1,16 @@
 package com.davigj.sneaky_link.core;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class SLConfig {
     public static class Common {
-        public final ForgeConfigSpec.ConfigValue<Double> collectionRadius;
-        public final ForgeConfigSpec.ConfigValue<Double> collectionDepth;
-        public final ForgeConfigSpec.ConfigValue<Double> collectionHeight;
-        public final ForgeConfigSpec.ConfigValue<Boolean> instantPickup;
+        public final ModConfigSpec.ConfigValue<Double> collectionRadius;
+        public final ModConfigSpec.ConfigValue<Double> collectionDepth;
+        public final ModConfigSpec.ConfigValue<Double> collectionHeight;
+        public final ModConfigSpec.ConfigValue<Boolean> instantPickup;
 
-        Common (ForgeConfigSpec.Builder builder) {
+        Common (ModConfigSpec.Builder builder) {
             builder.push("changes");
             collectionRadius = builder.comment("Horizontal radius within which the player picks up item entities").defineInRange("Collection radius", 3.0D, 0.0D, 8.0D);
             collectionDepth = builder.comment("Amount of blocks below the player where sneaking picks up item entities").defineInRange("Collection depth", 2.0D, 0.0D, 8.0D);
@@ -20,13 +20,14 @@ public class SLConfig {
         }
     }
 
-    static final ForgeConfigSpec COMMON_SPEC;
+    static final ModConfigSpec COMMON_SPEC;
     public static final SLConfig.Common COMMON;
 
 
     static {
-        final Pair<Common, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(SLConfig.Common::new);
+        final Pair<Common, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(SLConfig.Common::new);
         COMMON_SPEC = specPair.getRight();
         COMMON = specPair.getLeft();
     }
 }
+

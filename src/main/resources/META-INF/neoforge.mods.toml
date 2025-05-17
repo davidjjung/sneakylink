@@ -1,11 +1,11 @@
 modLoader = "javafml"
-loaderVersion = "[47,)"
+loaderVersion = "[1,)"
 issueTrackerURL = "https://github.com/davidjjung/sneakylink/issues"
 license = "MIT License"
 
 [[mods]]
 modId = "sneaky_link"
-version = "${file.jarVersion}"
+version = "${mod_version}"
 logoFile = "logo.png"
 itemIcon = "minecraft:dirt"
 configBackground = "minecraft:textures/block/dirt.png"
@@ -19,14 +19,14 @@ description = '''
 
 [[dependencies.sneaky_link]]
 modId = "minecraft"
-mandatory = true
-versionRange = "[1.20.1,1.21)"
-ordering = "NONE"
+type = "required"
+versionRange = "[${mc_version}]"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.sneaky_link]]
-modId = "forge"
-mandatory = true
-versionRange = "[47.1,)"
-ordering = "NONE"
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge},)"
+ordering = "AFTER"
 side = "BOTH"

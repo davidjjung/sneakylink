@@ -5,19 +5,19 @@ import com.davigj.sneaky_link.core.SneakyLink;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@Mod.EventBusSubscriber(modid = SneakyLink.MOD_ID)
+@EventBusSubscriber(modid = SneakyLink.MOD_ID)
 public class SLEvents {
     @SubscribeEvent
-    public static void onSneakyLink (TickEvent.PlayerTickEvent event) {
-        Player player = event.player;
+    public static void onSneakyLink (PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
         double radius = SLConfig.COMMON.collectionRadius.get();
         double depth = SLConfig.COMMON.collectionDepth.get();
         double height = SLConfig.COMMON.collectionHeight.get();
-        if (player.isCrouching() && !player.level().isClientSide && player.tickCount % 4 == 0 && event.phase == TickEvent.Phase.END) {
+        if (player.isCrouching() && !player.level().isClientSide && player.tickCount % 4 == 0) {
             AABB boundingBox = new AABB(player.getX() - radius, player.getY() - depth,
                     player.getZ() - radius,player.getX() + radius, player.getY() + height, player.getZ() + radius);
             for (ItemEntity itemEntity : player.level().getEntitiesOfClass(ItemEntity.class, boundingBox)) {
